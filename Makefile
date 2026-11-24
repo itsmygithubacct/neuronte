@@ -217,7 +217,7 @@ build/test_%: tests/test_%.c build/libneuronte.a
 SANITIZE ?= -fsanitize=address,undefined -fno-sanitize-recover=all
 build/test_cells_checked: tests/test_cells.c src/cells.c build/libneuronte.a include/neuronte_cells.h
 	$(CC) -std=c11 -Wall -Wextra -Wpedantic -Iinclude $(CPPFLAGS) -O1 -g $(SANITIZE) -o $@ \
-		tests/test_cells.c src/cells.c build/neuronte.o build/utf8.o $(LDLIBS)
+		tests/test_cells.c src/cells.c build/neuronte.o build/utf8.o build/rgba.o $(LDLIBS)
 
 test-cells: build/test_cells build/test_cells_checked
 	./build/test_cells weights/neuronte-split-v9.nrt weights/neuronte-term-dingbat-v1.nrt build/cells-test

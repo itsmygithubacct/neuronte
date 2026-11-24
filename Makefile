@@ -1236,6 +1236,14 @@ test-fine-advances: build/libneuronte.so
 
 test: test-fine-advances
 
+# RGBA pictures (version 9): the C draw against train/rgba_ref.py on the
+# shipped Kilix file, compositing and clipping, and damaged copies refused.
+test-rgba: build/libneuronte.so
+	sha256sum -c --quiet weights/neuronte-kilix-v1.sha256
+	OPENBLAS_NUM_THREADS=1 $(PYTHON) tests/check_rgba.py build/libneuronte.so weights/neuronte-kilix-v1.nrt
+
+test: test-rgba
+
 .PHONY: test-fine-advances
 
 # Neuronte Sans Metric (lane metric-sans): its drawings and tables are current,

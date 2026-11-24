@@ -46,6 +46,10 @@
  * into tiles. It opens by itself, as a bundle member and in a drawing
  * file, and draws as one net: one call per glyph, one cache entry per
  * glyph.
+ *
+ * An RGBA file (version 9) holds whole colour pictures, one per scalar,
+ * and no characters. It opens by itself only, and is drawn by
+ * neuronte_rgba() and neuronte_draw_rgba(); src/rgba.c describes it.
  */
 #include "neuronte.h"
 #include "rgba.h"

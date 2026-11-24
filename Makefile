@@ -184,7 +184,7 @@ FLAME = weights/neuronte-flame-v0
 # The icon net: a colour net, form A, a version 3 file by itself. It is not
 # in the bundle; neuronte-split-v5 is the default font.
 ICON = weights/neuronte-icon-v1
-OBJS = build/neuronte.o build/utf8.o build/video.o build/bits.o build/cells.o
+OBJS = build/neuronte.o build/utf8.o build/video.o build/bits.o build/cells.o build/rgba.o
 TOOLS = build/neuronte-render build/neuronte-bench
 TESTS = build/test_utf8 build/test_api build/test_tiled build/test_cells
 
@@ -193,7 +193,7 @@ all: build/libneuronte.a build/libneuronte.so $(TOOLS)
 build:
 	mkdir -p build
 
-build/%.o: src/%.c include/neuronte.h | build
+build/%.o: src/%.c include/neuronte.h src/rgba.h | build
 	$(CC) $(NRT_CFLAGS) -c -o $@ $<
 
 build/libneuronte.a: $(OBJS)

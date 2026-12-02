@@ -22,7 +22,7 @@ The 40 poses are cut by figure from Legend of Kilix
 `assets/graphics/models/kilix-model-sheet.png`,
 `assets/graphics/source/characters/kilix-actions.png` and
 `kilix-combat-defeat.png`, by `tools/build_pack.py` of the killinx asset
-pack (local repository, commit 71a3646). Each connected piece of art goes to
+pack (github.com/itsmygithubacct/killinx, commit d1d9ae0). Each connected piece of art goes to
 the grid cell that holds its centre. The game's own even-grid cut clips 19
 of the 40 poses. Those assets are published under CC BY-NC-SA 4.0. Their
 copyright holder, who also holds Neuronte's, released the Kilix art used

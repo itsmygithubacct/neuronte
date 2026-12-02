@@ -1,6 +1,35 @@
 # Changes
 
-## Unreleased
+## 0.1.8
+
+Every file of 0.1.7 is still here byte for byte and draws the same pixels
+and advances. No default changes. The library gains one file form and its
+calls (below) and keeps every existing call as it was.
+
+### RGBA pictures and Kilix
+
+File version 9 holds colour pictures: per picture, a latent grid sampled
+bilinearly, position features and two ReLU layers that give premultiplied
+RGBA, averaged over samples chosen for the requested size. New calls:
+`neuronte_rgba_pictures()`, `neuronte_rgba_has()`, `neuronte_rgba()` and
+`neuronte_draw_rgba()` (composited onto 0xAARRGGBB). The format is
+documented in `src/rgba.c`; `make test-rgba` checks the C draw against
+`train/rgba_ref.py` and refuses damaged files.
+
+`neuronte-kilix-v1`: Kilix from Legend of Kilix as 40 pictures (four
+facings, ten poses) at U+F0000 + 10 x facing + pose, 1,503,436 bytes. At
+12, 24 and 128 px it beats the 64 px frames resampled with Lanczos, and at
+64 px too. It is trained on the game's Kilix art, which the copyright
+holder released under MIT; see [PROVENANCE.md](PROVENANCE.md) and
+[its card](weights/neuronte-kilix-v1.md).
+
+### Greyscale Neuronte Sans Metric
+
+`neuronte-metric-sansN-grey-v1` and `-grey-italic-v1`, N = 8 to 16: the
+binary Metric faces with greyscale edges, at the binary faces' advances.
+The 8 px upright face leaves out U+00C6 and U+00C7. [Card](weights/neuronte-metric-sans-grey-v1.md).
+
+### Combining marks
 
 - `neuronte-term-marks-v1`: 166 characters: the combining diacritical
   marks U+0300 to U+036F (less U+0360 to U+0363, which failed the gates

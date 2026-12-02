@@ -184,7 +184,7 @@ FLAME = weights/neuronte-flame-v0
 # The icon net: a colour net, form A, a version 3 file by itself. It is not
 # in the bundle; neuronte-split-v5 is the default font.
 ICON = weights/neuronte-icon-v1
-OBJS = build/neuronte.o build/utf8.o build/video.o build/bits.o build/cells.o
+OBJS = build/neuronte.o build/utf8.o build/video.o build/bits.o build/cells.o build/rgba.o
 TOOLS = build/neuronte-render build/neuronte-bench
 TESTS = build/test_utf8 build/test_api build/test_tiled build/test_cells
 
@@ -193,7 +193,7 @@ all: build/libneuronte.a build/libneuronte.so $(TOOLS)
 build:
 	mkdir -p build
 
-build/%.o: src/%.c include/neuronte.h | build
+build/%.o: src/%.c include/neuronte.h src/rgba.h | build
 	$(CC) $(NRT_CFLAGS) -c -o $@ $<
 
 build/libneuronte.a: $(OBJS)
@@ -217,7 +217,7 @@ build/test_%: tests/test_%.c build/libneuronte.a
 SANITIZE ?= -fsanitize=address,undefined -fno-sanitize-recover=all
 build/test_cells_checked: tests/test_cells.c src/cells.c build/libneuronte.a include/neuronte_cells.h
 	$(CC) -std=c11 -Wall -Wextra -Wpedantic -Iinclude $(CPPFLAGS) -O1 -g $(SANITIZE) -o $@ \
-		tests/test_cells.c src/cells.c build/neuronte.o build/utf8.o $(LDLIBS)
+		tests/test_cells.c src/cells.c build/neuronte.o build/utf8.o build/rgba.o $(LDLIBS)
 
 test-cells: build/test_cells build/test_cells_checked
 	./build/test_cells weights/neuronte-split-v9.nrt weights/neuronte-term-dingbat-v1.nrt build/cells-test
@@ -1235,6 +1235,14 @@ test-fine-advances: build/libneuronte.so
 	$(PYTHON) tests/check_fine_advances.py build/libneuronte.so weights/neuronte-ui16-v2.nrt weights/neuronte-ui9-v2.nrt weights/neuronte-ui1-v2.nrt weights/neuronte-ui-scaled-latin1-v1.nrt weights/neuronte-ui-large-latin1-v2.nrt
 
 test: test-fine-advances
+
+# RGBA pictures (version 9): the C draw against train/rgba_ref.py on the
+# shipped Kilix file, compositing and clipping, and damaged copies refused.
+test-rgba: build/libneuronte.so
+	sha256sum -c --quiet weights/neuronte-kilix-v1.sha256
+	OPENBLAS_NUM_THREADS=1 $(PYTHON) tests/check_rgba.py build/libneuronte.so weights/neuronte-kilix-v1.nrt
+
+test: test-rgba
 
 .PHONY: test-fine-advances
 
